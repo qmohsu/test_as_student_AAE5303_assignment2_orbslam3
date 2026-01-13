@@ -1,0 +1,153 @@
+{
+  "submission_info": {
+    "assignment": "AAE5303 Assignment 2",
+    "course": "Robust Control Technology in Low-Altitude Aerial Vehicle",
+    "institution": "The Hong Kong Polytechnic University",
+    "submission_date": "2025-01-13",
+    "algorithm": "ORB-SLAM3",
+    "version": "v1.0",
+    "sensor_configuration": "Monocular Visual Odometry"
+  },
+  "dataset": {
+    "name": "HKisland_GNSS03",
+    "type": "UAV Aerial Imagery",
+    "camera": "Monocular (left camera)",
+    "image_resolution": "2448x2048",
+    "frame_rate": 10,
+    "duration_seconds": 390,
+    "total_images": 3900,
+    "ground_truth_source": "RTK GPS",
+    "ground_truth_poses": 1955
+  },
+  "trajectory": {
+    "estimated_poses": 546,
+    "aligned_poses": 249,
+    "alignment_rate": 0.456,
+    "trajectory_duration_seconds": 361.7,
+    "path_length_meters": 1493.13,
+    "tracking_loss_events": 15,
+    "tracking_failure_rate": 0.606,
+    "trajectory_file": "KeyFrameTrajectory.txt",
+    "format": "TUM"
+  },
+  "evaluation_metrics": {
+    "absolute_trajectory_error": {
+      "method": "Sim(3) Umeyama alignment with scale correction",
+      "rmse_meters": 2.030041,
+      "mean_meters": 1.873935,
+      "median_meters": 1.608414,
+      "std_dev_meters": 0.780663,
+      "min_meters": 0.929503,
+      "max_meters": 4.722604,
+      "grade": "GOOD"
+    },
+    "relative_pose_error": {
+      "method": "Consecutive frame pairs (delta = 1 frame)",
+      "alignment": "Sim(3) Umeyama with scale correction",
+      "rmse_meters": 31.683956,
+      "mean_meters": 8.556477,
+      "median_meters": 2.817307,
+      "std_dev_meters": 30.506716,
+      "min_meters": 0.042746,
+      "max_meters": 455.378672,
+      "grade": "POOR",
+      "note": "High RPE max value indicates large drift during tracking loss periods"
+    },
+    "scale_estimation": {
+      "estimated_scale_factor": 1.0982,
+      "scale_error_percent": 9.82,
+      "grade": "GOOD"
+    },
+    "completeness": {
+      "alignment_rate": 0.456,
+      "aligned_poses": 249,
+      "total_estimated_poses": 546,
+      "grade": "MODERATE"
+    }
+  },
+  "alignment_parameters": {
+    "rotation_matrix": [
+      [0.09041145, 0.9954663, 0.02953991],
+      [0.99473783, -0.08883049, -0.05104697],
+      [-0.04819149, 0.03399969, -0.99825929]
+    ],
+    "translation_vector": [-0.434, 1.082, 0.777],
+    "scale_factor": 1.0982,
+    "association_threshold_seconds": 0.01
+  },
+  "system_configuration": {
+    "camera_model": "PinHole",
+    "camera_intrinsics": {
+      "fx": 1444.43,
+      "fy": 1444.34,
+      "cx": 1179.50,
+      "cy": 1044.90
+    },
+    "distortion_parameters": {
+      "k1": -0.0560,
+      "k2": 0.1180,
+      "k3": -0.0627,
+      "p1": 0.00122,
+      "p2": 0.00064
+    },
+    "image_resolution": {
+      "width": 2448,
+      "height": 2048
+    },
+    "orb_extractor": {
+      "n_features": 1500,
+      "scale_factor": 1.2,
+      "n_levels": 8,
+      "ini_th_fast": 20,
+      "min_th_fast": 7
+    }
+  },
+  "performance_assessment": {
+    "overall_grade": "C+",
+    "overall_assessment": "MODERATE PERFORMANCE",
+    "strengths": [
+      "Good global accuracy (ATE RMSE: 2.03m)",
+      "Acceptable scale recovery (9.82% error)",
+      "Stable local tracking when maintained (median RPE: 2.82m)"
+    ],
+    "weaknesses": [
+      "Frequent tracking losses (60.6% failure rate)",
+      "High drift accumulation during tracking loss periods",
+      "Low completeness (45.6% pose alignment)"
+    ],
+    "recommendations": [
+      "Increase ORB features to 2000-2500",
+      "Lower FAST thresholds (iniThFAST: 15, minThFAST: 5)",
+      "Consider IMU fusion for better robustness"
+    ]
+  },
+  "evaluation_tool": {
+    "name": "evo",
+    "version": "latest",
+    "commands": {
+      "ate": "evo_ape tum ground_truth.txt KeyFrameTrajectory.txt --align --correct_scale --t_max_diff 0.01 -va",
+      "rpe": "evo_rpe tum ground_truth.txt KeyFrameTrajectory.txt --align --correct_scale --t_max_diff 0.01 --delta 1 --delta_unit f --pose_relation trans_part -va"
+    }
+  },
+  "files": {
+    "trajectory_file": "KeyFrameTrajectory.txt",
+    "ground_truth_file": "ground_truth.txt",
+    "evaluation_results": "FINAL_EVALUATION_RESULTS.txt",
+    "report": "assignment2_report.md",
+    "visualizations": [
+      "trajectory_comparison_trajectories.png",
+      "trajectory_comparison_xyz.png",
+      "trajectory_comparison_rpy.png",
+      "trajectory_comparison_speeds.png",
+      "ate_analysis_map.png",
+      "ate_analysis_raw.png",
+      "rpe_analysis_map.png",
+      "rpe_analysis_raw.png"
+    ]
+  },
+  "notes": {
+    "tracking_analysis": "Only 249/546 poses could be aligned due to tracking loss (60.6% tracking failure rate with 15 major tracking loss events)",
+    "rpe_interpretation": "High RPE max value (455.38m) indicates large drift during tracking loss periods. Median RPE (2.82m) suggests reasonable local accuracy when tracking is stable.",
+    "scale_recovery": "Scale error of 9.82% is within acceptable range for monocular SLAM (typically 10-15% for challenging outdoor scenes)."
+  }
+}
